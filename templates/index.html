@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Головна{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Система управління обліковими записами</h1>
+  <p>Лабораторна робота №6.</p>
+  <div class="row">
+    <a class="btn" href="{{ url_for('login') }}">Вхід</a>
+    <a class="btn btn-ghost" href="{{ url_for('register') }}">Реєстрація</a>
+  </div>
+</section>
+{% endblock %}

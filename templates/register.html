@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Реєстрація</h1>
+  {% include "_errors.html" %}
+  <form method="post" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label for="name">Ім'я</label>
+    <input id="name" name="name" value="{{ form.name }}" required maxlength="60" autocomplete="name">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ form.email }}" required maxlength="254" autocomplete="email">
+    {% include "_password_fields.html" %}
+    {% include "_captcha.html" %}
+    <button class="btn wide">Зареєструватися</button>
+  </form>
+  <p class="muted small">Вже маєте акаунт? <a href="{{ url_for('login') }}">Увійти</a></p>
+</section>
+{% endblock %}

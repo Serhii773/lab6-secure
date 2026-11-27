@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Пошта (dev){% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Локальна поштова скринька <span class="muted small">(режим розробки)</span></h1>
+  <p class="muted small">Тут відображаються листи, які надсилає застосунок, коли увімкнено DEV_MAILBOX=1. Для реальної пошти налаштуйте SMTP у .env.</p>
+  {% for m in mails %}
+    <article class="mail">
+      <header><b>{{ m.subject }}</b><span class="muted small">Кому: {{ m.to_addr }} · {{ m.ts|dt }}</span></header>
+      <pre>{{ m.body }}</pre>
+      {% if m.link %}<a class="btn btn-small" href="{{ m.link }}">Відкрити посилання з листа</a>{% endif %}
+    </article>
+  {% else %}<p class="muted">Листів поки немає.</p>{% endfor %}
+</section>
+{% endblock %}

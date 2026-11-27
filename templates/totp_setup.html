@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Налаштування 2FA{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Увімкнення 2FA</h1>
+  <ol>
+    <li>Встановіть застосунок-автентифікатор (Google Authenticator, Microsoft Authenticator, Authy).</li>
+    <li>Відскануйте QR-код або введіть ключ вручну.</li>
+    <li>Введіть 6-значний код, щоб підтвердити налаштування.</li>
+  </ol>
+  <div class="qr">{{ qr|safe }}</div>
+  <p class="small">Ключ: <code class="secret">{{ secret }}</code></p>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="code">Код із застосунку</label>
+    <input id="code" name="code" inputmode="numeric" maxlength="7" required autocomplete="one-time-code" autofocus class="otp">
+    <button class="btn wide">Підтвердити і увімкнути</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ title }}</h1>
+  <div class="flash flash-{{ kind }}">{{ text }}</div>
+  {% if action %}<a class="btn" href="{{ action[0] }}">{{ action[1] }}</a>{% endif %}
+</section>
+{% endblock %}

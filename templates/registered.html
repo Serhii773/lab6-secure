@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Підтвердіть email{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Реєстрація успішна</h1>
+  <p>Ми надіслали лист з посиланням для активації на <b>{{ email }}</b>.
+     Посилання одноразове та має обмежений термін дії.</p>
+  {% if dev_mailbox %}<p class="muted small">Режим розробки: лист можна переглянути у <a href="{{ url_for('dev_mailbox') }}">локальній поштовій скриньці</a>.</p>{% endif %}
+  <a class="btn" href="{{ url_for('login') }}">Перейти до входу</a>
+</section>
+{% endblock %}

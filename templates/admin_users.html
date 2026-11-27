@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Користувачі{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Користувачі <span class="muted small">({{ users|length }})</span></h1>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>Email / ім'я</th><th>Роль</th><th>Активація</th><th>Статус</th><th>2FA</th><th>Вхід через</th><th>Невдалих за 24 год</th><th>Останній вхід</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      {% set locked = u.is_blocked or u.locked_until > now %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td><b>{{ u.email }}</b><br><span class="muted small">{{ u.name }}</span></td>
+        <td><span class="role role-{{ u.role }}">{{ u.role }}</span></td>
+        <td>{% if u.is_activated %}<span class="badge ok">так</span>{% else %}<span class="badge bad">ні</span>{% endif %}</td>
+        <td>
+          {% if u.is_blocked %}<span class="badge bad">Заблоковано адміном</span>
+          {% elif u.locked_until > now %}<span class="badge warn">Тимч. блок до {{ u.locked_until|dt }}</span>
+          {% else %}<span class="badge ok">Активний</span>{% endif %}
+        </td>
+        <td>{% if u.totp_enabled %}<span class="badge ok">TOTP</span>{% else %}—{% endif %}</td>
+        <td class="small">{% if u.password_hash %}пароль{% endif %}{% if u.oauth_provider %} {{ u.oauth_provider }}{% endif %}</td>
+        <td>{{ u.fails_24h }}</td>
+        <td class="small nowrap">{{ u.last_login_at|dt }}</td>
+        <td>
+          {% if u.id != current_user.id %}
+          <form method="post" action="{{ url_for('admin_user_action', uid=u.id, action='unblock' if locked else 'block') }}" class="inline">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            {% if locked %}
+              <button class="btn btn-small">Розблокувати</button>
+            {% else %}
+              <button class="btn btn-small btn-danger" data-confirm="Заблокувати {{ u.email }}?">Заблокувати</button>
+            {% endif %}
+          </form>
+          {% else %}<span class="muted small">це ви</span>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

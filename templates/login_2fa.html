@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Двофакторна автентифікація{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Підтвердження входу</h1>
+  <p>Введіть 6-значний код з Google Authenticator
+     для <b>{{ user.email }}</b>.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="code">Код TOTP</label>
+    <input id="code" name="code" inputmode="numeric" maxlength="7" required autocomplete="one-time-code" autofocus class="otp">
+    <button class="btn wide">Підтвердити</button>
+  </form>
+  <p class="muted small"><a href="{{ url_for('login') }}">Скасувати</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Новий пароль{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Новий пароль</h1>
+  <p class="muted">Обліковий запис: <b>{{ user.email }}</b></p>
+  {% include "_errors.html" %}
+  <form method="post" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <input type="hidden" id="email" value="{{ user.email }}">
+    {% set pw_label = 'Новий пароль' %}
+    {% include "_password_fields.html" %}
+    <button class="btn wide">Зберегти пароль</button>
+  </form>
+</section>
+{% endblock %}

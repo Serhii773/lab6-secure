@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Журнал входів{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Спроби входу за 24 години</h1>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Email</th><th>IP</th><th>Невдалих</th><th>Успішних</th><th>Блокувань</th><th>Остання спроба</th></tr></thead>
+    <tbody>
+    {% for s in summary %}
+      <tr class="{% if s.fails >= 3 %}hl{% endif %}"><td>{{ s.email }}</td><td>{{ s.ip }}</td><td><b>{{ s.fails }}</b></td><td>{{ s.ok }}</td><td>{{ s.locks }}</td><td>{{ s.last_ts|dt }}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">Немає даних</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Журнал подій</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Час</th><th>Email</th><th>IP</th><th>Спосіб</th><th>Результат</th><th>Деталі</th><th>User-Agent</th></tr></thead>
+    <tbody>
+    {% for r in rows %}{% set lbl = r.result|result_label %}
+      <tr>
+        <td class="nowrap">{{ r.ts|dt }}</td><td>{{ r.email or '—' }}</td><td>{{ r.ip }}</td><td>{{ r.method }}</td>
+        <td><span class="badge {{ lbl[1] }}">{{ lbl[0] }}</span></td><td class="small">{{ r.detail or '' }}</td>
+        <td class="ua small muted" title="{{ r.user_agent }}">{{ r.user_agent }}</td>
+      </tr>
+    {% else %}<tr><td colspan="7" class="muted">Записів немає</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

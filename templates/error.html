@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Помилка {{ code }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Помилка {{ code }}</h1>
+  <p>{% if code == 403 %}Доступ заборонено: недостатньо прав для цієї сторінки.{% elif code == 404 %}Сторінку не знайдено.{% else %}{{ message }}{% endif %}</p>
+  <a class="btn" href="{{ url_for('index') }}">На головну</a>
+</section>
+{% endblock %}

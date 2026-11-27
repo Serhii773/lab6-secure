@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Профіль{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<div class="grid">
+  <section class="card">
+    <h1>{{ user.name }}</h1>
+    <dl class="props">
+      <dt>Email</dt><dd>{{ user.email }}</dd>
+      <dt>Роль</dt><dd><span class="role role-{{ user.role }}">{{ user.role }}</span></dd>
+      <dt>Статус активації</dt>
+      <dd>{% if user.is_activated %}<span class="badge ok">Активовано</span>
+          {% else %}<span class="badge bad">Не активовано</span>{% endif %}</dd>
+      <dt>Спосіб входу</dt>
+      <dd>{% if user.password_hash %}Пароль{% endif %}{% if user.password_hash and user.oauth_provider %} + {% endif %}{% if user.oauth_provider %}{{ oidc_name }} (OIDC){% endif %}</dd>
+      <dt>Зареєстровано</dt><dd>{{ user.created_at|dt }}</dd>
+      <dt>Останній вхід</dt><dd>{{ user.last_login_at|dt }}</dd>
+    </dl>
+    {% if not user.is_activated %}
+      <div class="flash flash-info">Підтвердіть email, щоб активувати обліковий запис і отримати доступ до 2FA.</div>
+      <form method="post" action="{{ url_for('resend_activation') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost">Надіслати лист активації ще раз</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Двофакторна автентифікація</h2>
+    {% if user.totp_enabled %}
+      <p><span class="badge ok">Увімкнено</span> TOTP через застосунок-автентифікатор.</p>
+      <form method="post" action="{{ url_for('totp_disable') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label for="code">Щоб вимкнути, введіть поточний код</label>
+        <input id="code" name="code" inputmode="numeric" maxlength="7" required autocomplete="one-time-code" class="otp">
+        <button class="btn btn-danger">Вимкнути 2FA</button>
+      </form>
+    {% else %}
+      <p><span class="badge bad">Вимкнено</span></p>
+      <p class="muted">Після ввімкнення під час входу, крім пароля, потрібно буде вводити 6-значний код з телефону.</p>
+      <a class="btn" href="{{ url_for('totp_setup') }}">Увімкнути 2FA</a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
